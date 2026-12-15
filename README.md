@@ -29,3 +29,25 @@ Everything runs in your browser with GitHub Codespaces and deploys to Streamlit 
 
 3. **In a real warehouse, store, or lab inventory system, what practical problem could happen if this threshold were set too low or too high?**
    I found that setting it too low and too high causes what in C.V. are called false positives and false negatives respectively, causing the practical problems overcounting and missed stock (undercounting) respectively.
+
+### Screenshots
+
+**Default view (Office equipment, minimum confidence 0.35):** 10 objects in 5 categories.
+
+![Default view at 0.35](docs/screenshots/app-default.png)
+
+**Minimum confidence 0.30:** 16 objects in 8 categories.
+
+![Office equipment at 0.30](docs/screenshots/threshold-030.png)
+
+**Minimum confidence 0.45:** 1 object (tv), the highest setting that still detects anything.
+
+![Office equipment at 0.45](docs/screenshots/threshold-045.png)
+
+**Minimum confidence 0.80:** 0 objects.
+
+![Office equipment at 0.80](docs/screenshots/threshold-080.png)
+
+**Spotlight categories (chair only):** 3 chairs.
+
+![Spotlight on chair](docs/screenshots/spotlight-chair.png)
