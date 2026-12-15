@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 
 import cv2
+import pandas as pd
 import streamlit as st
 
 import detector
@@ -16,7 +17,7 @@ SAMPLES = {
     "Kitchen tableware": "kitchen_tableware.jpg",
     "Computer workstation": "computer_workstation.jpg",
 }
-st.set_page_config(page_title="SnapInventory", page_icon="📦", layout="wide")
+st.set_page_config(page_title="Abdur Rafey's SnapInventory", page_icon="📦", layout="wide")
 
 
 @st.cache_resource(show_spinner=False)
@@ -36,7 +37,7 @@ def predictions_for(photo, data):
 
 
 def main():
-    st.title("SnapInventory")
+    st.title("Abdur Rafey's SnapInventory")
     st.write("Turn a photo into an inventory you can check and download.")
 
     with st.sidebar:
@@ -74,6 +75,11 @@ def main():
         try:
             raw = predictions_for(photo, data)
             kept = inventory.filter_predictions(raw, threshold)
+            found = sorted(inventory.count_labels(kept))
+            spotlight = st.multiselect("Spotlight categories", found, placeholder="All categories",
+                                       help="Pick categories to show only those boxes and counts.")
+            if spotlight:
+                kept = [item for item in kept if item["label"] in spotlight]
             preview = draw_predictions(photo, kept)
             counts = inventory.count_labels(kept)
             total, categories = st.columns(2)
@@ -82,6 +88,8 @@ def main():
             if counts:
                 st.dataframe([{"Category": label, "Count": count} for label, count in counts.items()],
                              hide_index=True, width="stretch")
+                chart = pd.DataFrame({"Count": counts}).sort_values("Count", ascending=False)
+                st.bar_chart(chart, color="#a78bfa", horizontal=True, height=220)
             else:
                 st.info("No objects met this confidence setting. Try lowering the slider or choosing another photo.")
             st.download_button("Download inventory CSV", inventory.inventory_csv(counts),

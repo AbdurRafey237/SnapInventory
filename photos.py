@@ -31,10 +31,10 @@ def draw_predictions(photo, predictions):
     for item in predictions:
         x1, y1, x2, y2 = item["box"]
         label = f'{item["label"]}  {item["confidence"]:.0%}'
-        draw.rectangle((x1, y1, x2, y2), outline="#55f7bd", width=3)
+        draw.rectangle((x1, y1, x2, y2), outline="#c4b5fd", width=3)
         _, _, width, height = draw.textbbox((0, 0), label, font=font)
         x = max(0, min(x1, photo.width - width - 9))
         y = max(0, y1 - height - 7)
-        draw.rectangle((x, y, x + width + 8, y + height + 6), fill="#064738")
+        draw.rectangle((x, y, x + width + 8, y + height + 6), fill="#4c1d95")
         draw.text((x + 4, y + 2), label, font=font, fill="white")
     return annotated
