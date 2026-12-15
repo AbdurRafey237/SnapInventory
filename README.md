@@ -17,7 +17,7 @@ Everything runs in your browser with GitHub Codespaces and deploys to Streamlit 
 - **Name:** Abdur Rafey
 - **CMS ID:** 481971
 - **Subject:** Applications of Information and Communication Technologies
-- **Live app:** *(paste your `https://...streamlit.app` link here)*
+- **Live app:** https://snapinventory-abdurrafey.streamlit.app/
 
 ### Confidence threshold experiment
 
