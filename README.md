@@ -21,7 +21,7 @@ Everything runs in your browser with GitHub Codespaces and deploys to Streamlit 
 
 ### Confidence threshold experiment
 
-1. **Using the `Office equipment` sample photo, choose two confidence settings that produce different inventory results. What settings did you choose, and how did the detected objects and their counts change?**
+1. **Using the Office equipment sample photo, choose two confidence settings that produce different inventory results. What settings did you choose, and how did the detected objects and their counts change?**
    When I choose a low threshold of 0.3, the model detects more objects. But, this includes smaller or even partially covered objects, hence a higher count. On the other hand, when I choose a high threshold of 0.80, the model drops uncertain predictions, and the item count lowers as it includes big, clear objects only.
 
 2. **Which function you implemented controls this behaviour, and how does it decide which detections to keep?**
